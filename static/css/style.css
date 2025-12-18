@@ -1,0 +1,660 @@
+/* 德州扑克样式 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(135deg, #1a472a 0%, #2d6e2d 100%);
+    color: #fff;
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    background-attachment: fixed;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* 房间管理样式 */
+.room-manager {
+    text-align: center;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.room-manager h2 {
+    color: #ffd700;
+    margin-bottom: 25px;
+    font-size: 2.2rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.room-manager .input-group {
+    margin: 20px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.room-manager input {
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    transition: all 0.3s;
+    min-width: 180px;
+}
+
+.room-manager input:focus {
+    outline: none;
+    border-color: #ff8c00;
+    box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.2);
+}
+
+.room-manager input[type="number"] {
+    width: 180px;
+}
+
+.room-manager button {
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    background: linear-gradient(to right, #ff8c00, #ff6b00);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 0 5px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(255, 140, 0, 0.3);
+}
+
+.room-manager button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 140, 0, 0.4);
+    background: linear-gradient(to right, #ff9c20, #ff7b20);
+}
+
+.room-manager button:active {
+    transform: translateY(0);
+}
+
+.room-manager .local-ip {
+    color: #00ff9d;
+    margin-top: 20px;
+    font-size: 15px;
+    padding: 12px;
+    background: rgba(0, 255, 157, 0.1);
+    border-radius: 10px;
+    display: inline-block;
+    border: 1px solid rgba(0, 255, 157, 0.2);
+}
+
+.room-info {
+    color: #ffcc00;
+    margin: 20px 0;
+    min-height: 25px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    transition: all 0.3s;
+    font-size: 16px;
+    border-left: 4px solid #ffcc00;
+}
+
+.room-manager .input-hint {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 8px;
+    width: 100%;
+    text-align: center;
+}
+
+.error-message {
+    color: #ff4444;
+    margin-top: 15px;
+    font-weight: bold;
+    min-height: 20px;
+    padding: 12px;
+    background: rgba(255, 68, 68, 0.1);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 68, 68, 0.3);
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 游戏头部 */
+.game-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.game-header h1 {
+    color: #ffd700;
+    margin-bottom: 15px;
+    font-size: 2.5rem;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.rule-tip {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 15px;
+    line-height: 1.6;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 通用区域样式 */
+.init-area, .community-area, .players-area, .action-area, .result-area {
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.init-area h2, .community-area h3, .action-area h3, .result-area h3 {
+    color: #ffd700;
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+}
+
+/* 玩家列表 */
+.init-area .player-list {
+    margin: 25px 0;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    max-height: 220px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #ff8c00 rgba(0, 0, 0, 0.2);
+}
+
+.init-area .player-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.init-area .player-list::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+.init-area .player-list::-webkit-scrollbar-thumb {
+    background: #ff8c00;
+    border-radius: 10px;
+}
+
+.player-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    margin: 8px 0;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    transition: all 0.3s;
+    border-left: 3px solid transparent;
+}
+
+.player-item:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-left-color: #ff8c00;
+}
+
+.room-status {
+    color: #00ff9d;
+    margin: 20px 0;
+    font-size: 17px;
+    padding: 15px;
+    background: rgba(0, 255, 157, 0.1);
+    border-radius: 10px;
+    border: 1px solid rgba(0, 255, 157, 0.2);
+}
+
+.init-hint {
+    margin-top: 20px;
+    color: #ffcc00;
+    font-size: 15px;
+    padding: 12px;
+    background: rgba(255, 204, 0, 0.1);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 204, 0, 0.2);
+}
+
+/* 按钮样式 */
+button {
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: linear-gradient(to right, #4CAF50, #45a049);
+    color: white;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+#initGameBtn {
+    padding: 15px 35px;
+    font-size: 18px;
+    background: linear-gradient(to right, #ff8c00, #ff6b00);
+    margin: 20px 0;
+}
+
+/* 公共牌区域 */
+.round-info {
+    font-size: 18px;
+    color: #ffcc00;
+    margin-bottom: 20px;
+    padding: 12px;
+    background: rgba(255, 204, 0, 0.1);
+    border-radius: 10px;
+    display: inline-block;
+}
+
+.card-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.poker-card {
+    width: 85px;
+    height: 120px;
+    background: white;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 8px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+    transition: all 0.3s;
+    cursor: default;
+}
+
+.poker-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+}
+
+.poker-card .card-num {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.poker-card .card-suit {
+    font-size: 36px;
+    text-align: center;
+    margin: auto 0;
+}
+
+.poker-card .bottom {
+    transform: rotate(180deg);
+}
+
+.poker-card.red {
+    color: #e50000;
+}
+
+.poker-card.black {
+    color: #000;
+}
+
+.pot-info {
+    font-size: 20px;
+    color: #00ff9d;
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(0, 255, 157, 0.1);
+    border-radius: 10px;
+    display: inline-block;
+}
+
+/* 玩家区域 */
+.players-area {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    text-align: left;
+}
+
+.player-card {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    padding: 20px;
+    position: relative;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.player-card:hover {
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.player-card.current-actor {
+    border: 3px solid #ffd700;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+    50% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.8); }
+}
+
+.player-card h4 {
+    margin-top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.player-card .player-coins {
+    font-size: 15px;
+    color: #00ff9d;
+    font-weight: bold;
+}
+
+.player-card .player-fold {
+    font-size: 14px;
+    color: #ff4444;
+    margin-left: 10px;
+    font-weight: bold;
+}
+
+.player-card .blind-tag {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #fff;
+    font-weight: bold;
+}
+
+.player-card .small-blind {
+    background: linear-gradient(to right, #2196F3, #1976D2);
+}
+
+.player-card .big-blind {
+    background: linear-gradient(to right, #f44336, #d32f2f);
+}
+
+.player-card .player-bet {
+    margin-top: 15px;
+    font-size: 15px;
+    color: #ffcc00;
+}
+
+.player-card .player-acted {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+    margin-top: 8px;
+    font-style: italic;
+}
+
+/* 操作区域 */
+.action-area h3 {
+    margin-bottom: 25px;
+}
+
+.equal-bet-tip {
+    color: #00ff9d;
+    margin-bottom: 20px;
+    padding: 12px;
+    background: rgba(0, 255, 157, 0.1);
+    border-radius: 10px;
+    display: inline-block;
+}
+
+.action-btns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.action-btn {
+    padding: 14px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: bold;
+    min-width: 140px;
+}
+
+#foldBtn { 
+    background: linear-gradient(to right, #ff4444, #d32f2f); 
+    color: #fff; 
+}
+
+#checkBtn { 
+    background: linear-gradient(to right, #2196F3, #1976D2); 
+    color: #fff; 
+}
+
+#betBtn, #callBtn, #raiseBtn { 
+    background: linear-gradient(to right, #4CAF50, #45a049); 
+    color: #fff; 
+}
+
+#nextRoundBtn { 
+    background: linear-gradient(to right, #ff8c00, #ff6b00); 
+    color: #fff; 
+    padding: 16px 32px;
+    font-size: 18px;
+}
+
+.amount-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 12px;
+    margin: 10px 0;
+}
+
+.amount-input label {
+    color: #ffcc00;
+    font-weight: bold;
+    min-width: 100px;
+    text-align: right;
+}
+
+.amount-input input {
+    padding: 12px;
+    font-size: 16px;
+    width: 120px;
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.amount-input input:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+}
+
+/* 结果区域 */
+.winner-info {
+    font-size: 22px;
+    margin-bottom: 25px;
+    color: #00ff9d;
+    padding: 20px;
+    background: rgba(0, 255, 157, 0.1);
+    border-radius: 15px;
+    border: 2px solid rgba(0, 255, 157, 0.3);
+}
+
+.reveal-instruction {
+    color: #ffcc00;
+    font-size: 16px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(255, 204, 0, 0.1);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 204, 0, 0.2);
+}
+
+.show-card-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.show-card-btn {
+    padding: 12px 20px;
+    font-size: 15px;
+    background: linear-gradient(to right, #9c27b0, #7b1fa2);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    min-width: 160px;
+}
+
+.show-card-btn:hover:not(.disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(156, 39, 176, 0.4);
+    background: linear-gradient(to right, #ab47bc, #8e24aa);
+}
+
+.show-card-btn.disabled {
+    background: #666;
+    cursor: not-allowed;
+    opacity: 0.7;
+    transform: none;
+    box-shadow: none;
+}
+
+/* 通用类 */
+.hidden {
+    display: none !important;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        padding: 0 10px;
+    }
+    
+    .room-manager, .game-header, 
+    .init-area, .community-area, 
+    .players-area, .action-area, 
+    .result-area {
+        padding: 20px;
+    }
+    
+    .room-manager .input-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .room-manager input {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    .room-manager button {
+        width: 100%;
+        margin: 5px 0;
+    }
+    
+    .players-area {
+        grid-template-columns: 1fr;
+    }
+    
+    .action-btns {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .action-btn {
+        width: 100%;
+        margin: 5px 0;
+    }
+    
+    .amount-input {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .amount-input label {
+        text-align: left;
+        margin-bottom: 5px;
+    }
+    
+    .show-card-buttons {
+        flex-direction: column;
+    }
+    
+    .show-card-btn {
+        width: 100%;
+    }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>德州扑克 - 重定向</title>
+    <meta http-equiv="refresh" content="0; url=/poker_frontend.html">
+    <script>
+        // 如果重定向失败，提供手动链接
+        setTimeout(function() {
+            document.getElementById('manual-link').style.display = 'block';
+        }, 3000);
+    </script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #2d6e2d;
+            color: #fff;
+            text-align: center;
+            padding: 50px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        a {
+            color: #ff8c00;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid #ff8c00;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>德州扑克</h1>
+        <div class="spinner"></div>
+        <p>正在跳转到游戏界面...</p>
+        <p id="manual-link" style="display: none;">
+            如果页面没有自动跳转，请手动点击：
+            <a href="/poker_frontend.html">进入德州扑克游戏</a>
+        </p>
+    </div>
+</body>
+</html>
